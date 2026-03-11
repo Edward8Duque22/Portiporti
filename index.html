@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Por Ti — Una Dedicatoria</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --amarillo: #FFD600;
+      --rojo: #E8272A;
+      --azul: #003DA5;
+      --verde: #2DC653;
+      --naranja: #FF6B00;
+      --crema: #FFF8EC;
+      --cafe: #3B1E0A;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--cafe);
+      font-family: 'Libre Baskerville', serif;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* FONDO CON PATRÓN */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255,214,0,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(232,39,42,0.08) 0%, transparent 50%),
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 30px,
+          rgba(255,255,255,0.015) 30px,
+          rgba(255,255,255,0.015) 31px
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .pagina {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 60px 30px 100px;
+    }
+
+    /* CABECERA */
+    .cabecera {
+      text-align: center;
+      margin-bottom: 60px;
+      animation: bajarSuave 0.9s ease both;
+    }
+
+    .etiqueta-top {
+      display: inline-block;
+      background: var(--amarillo);
+      color:  var(--cafe);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 4px;
+      padding: 5px 18px;
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 18vw, 10rem);
+      color: var(--amarillo);
+      line-height: 0.88;
+      text-shadow: 6px 6px 0 var(--rojo), 12px 12px 0 rgba(0,0,0,0.3);
+      letter-spacing: 2px;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--crema);
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      text-shadow: 3px 3px 0 var(--naranja);
+      margin-top: -10px;
+    }
+
+    .linea-deco {
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--rojo), var(--amarillo), var(--verde));
+      margin: 24px auto;
+      border-radius: 2px;
+    }
+
+    /* ESTROFAS */
+    .estrofa {
+      background: rgba(255,248,236,0.05);
+      border-left: 4px solid var(--amarillo);
+      border-radius: 0 12px 12px 0;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+      position: relative;
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      transform: translateX(-30px);
+      animation: entrarIzquierda 0.7s ease forwards;
+    }
+
+    .estrofa:nth-child(odd) {
+      border-left-color: var(--rojo);
+      border-radius: 12px 0 0 12px;
+      border-left: none;
+      border-right: 4px solid var(--rojo);
+      transform: translateX(30px);
+      animation: entrarDerecha 0.7s ease forwards;
+    }
+
+    .estrofa:nth-child(1)  { animation-delay: 0.15s; }
+    .estrofa:nth-child(2)  { animation-delay: 0.28s; }
+    .estrofa:nth-child(3)  { animation-delay: 0.41s; }
+    .estrofa:nth-child(4)  { animation-delay: 0.54s; }
+    .estrofa:nth-child(5)  { animation-delay: 0.67s; }
+    .estrofa:nth-child(6)  { animation-delay: 0.80s; }
+    .estrofa:nth-child(7)  { animation-delay: 0.93s; }
+
+    .estrofa p {
+      color: var(--crema);
+      font-size: clamp(1rem, 2.5vw, 1.15rem);
+      line-height: 2;
+      font-style: italic;
+    }
+
+    .estrofa p strong {
+      font-style: normal;
+      color: var(--amarillo);
+      font-family: 'Caveat', cursive;
+      font-size: 1.3em;
+    }
+
+    /* CORO */
+    .coro {
+      text-align: center;
+      padding: 40px 20px;
+      margin: 40px 0;
+      position: relative;
+      opacity: 0;
+      animation: aparecer 1s ease 1.1s forwards;
+    }
+
+    .coro::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(255,214,0,0.12) 0%, transparent 70%);
+      border-radius: 20px;
+    }
+
+    .coro-texto {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 12vw, 7rem);
+      color: var(--amarillo);
+      text-shadow:
+        4px 4px 0 var(--naranja),
+        8px 8px 0 var(--rojo),
+        14px 14px 20px rgba(0,0,0,0.5);
+      letter-spacing: 6px;
+      animation: pulsar 2.5s ease-in-out 1.5s infinite;
+      display: block;
+    }
+
+    .coro-sub {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.3rem, 4vw, 2rem);
+      color: var(--crema);
+      margin-top: 10px;
+      opacity: 0.8;
+    }
+
+    /* NÚMERO DECORATIVO */
+    .num {
+      position: absolute;
+      top: -14px;
+      left: 20px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: rgba(255,214,0,0.12);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .estrofa:nth-child(odd) .num {
+      left: auto;
+      right: 20px;
+      color: rgba(232,39,42,0.12);
+    }
+
+    /* EMBLEMA TRICOLOR */
+    .emblema {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin: 50px auto 20px;
+      width: fit-content;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      opacity: 0;
+      animation: aparecer 0.8s ease 1.4s forwards;
+    }
+
+    .banda {
+      width: 24px;
+      height: 8px;
+    }
+    .b1 { background: var(--amarillo); width: 48px; }
+    .b2 { background: var(--azul); }
+    .b3 { background: var(--rojo); }
+
+    /* PIE */
+    .pie {
+      text-align: center;
+      margin-top: 50px;
+      opacity: 0;
+      animation: aparecer 1s ease 1.6s forwards;
+    }
+
+    .pie p {
+      font-family: 'Caveat', cursive;
+      color: rgba(255,248,236,0.45);
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+
+    /* CONFETI DECORATIVO */
+    .confeti {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .punto {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      opacity: 0.4;
+      animation: caer linear infinite;
+    }
+
+    @keyframes caer {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 0.4; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    @keyframes bajarSuave {
+      from { opacity: 0; transform: translateY(-40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes entrarIzquierda {
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes entrarDerecha {
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes aparecer {
+      to { opacity: 1; }
+    }
+
+    @keyframes pulsar {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.04); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Confeti de fondo -->
+<div class="confeti" id="confeti"></div>
+
+<div class="pagina">
+
+  <!-- CABECERA -->
+  <div class="cabecera">
+    <div class="etiqueta-top">✦ Una dedicatoria muy especial ✦</div>
+    <h1>POR<span>TI</span></h1>
+    <div class="linea-deco"></div>
+  </div>
+
+  <!-- ESTROFA 1 -->
+  <div class="estrofa">
+    <div class="num">01</div>
+    <p>
+      Por ti compraría apartamento en Gaza.<br>
+      Por ti yo le alquilo un veneco la casa.<br>
+      Por ti yo no vuelvo a pisar un chochal.
+    </p>
+  </div>
+
+  <!-- ESTROFA 2 -->
+  <div class="estrofa">
+    <div class="num">02</div>
+    <p>
+      Por ti dormiría con Johnier Leal.<br>
+      Por ti paro un taxi así (saco la mano extendida) en Alemania.<br>
+      Por ti lanzaría un volador en Ucrania.
+    </p>
+  </div>
+
+  <!-- ESTROFA 3 -->
+  <div class="estrofa">
+    <div class="num">03</div>
+    <p>
+      Por ti compraría mojarra en Barú.<br>
+      Por ti volaría mi dron en Moscú.<br>
+      Por ti ya no vuelvo a dar besos de tres.
+    </p>
+  </div>
+
+  <!-- ESTROFA 4 -->
+  <div class="estrofa">
+    <div class="num">04</div>
+    <p>
+      Por ti bailaría en Andrés Carne de Res.<br>
+      Por ti besaría al Dalai Lama en la boca.<br>
+      Por ti me disfrazo de burra en la costa.
+    </p>
+  </div>
+
+  <!-- CORO 1 -->
+  <div class="coro">
+    <span class="coro-texto">POR TIII</span>
+    <p class="coro-sub">por tiii… por ti ✨</p>
+  </div>
+
+  <!-- ESTROFA 5 -->
+  <div class="estrofa">
+    <div class="num">05</div>
+    <p>
+      Por ti me echo un peo en un ascensor.<br>
+      Por ti me tatúo y viajo al Salvador.<br>
+      Por ti pinto toda la muralla china.
+    </p>
+  </div>
+
+  <!-- ESTROFA 6 -->
+  <div class="estrofa">
+    <div class="num">06</div>
+    <p>
+      Por ti hago apnea en una letrina.<br>
+      Por ti me le como el sobrado a un camín.<br>
+      Por ti voy vestido de verde al campín.
+    </p>
+  </div>
+
+  <!-- ESTROFA 7 -->
+  <div class="estrofa">
+    <div class="num">07</div>
+    <p>
+      Por ti le guardo una caleta a Otoniel.<br>
+      Por ti pongo a Francia a escuchar a <strong>Marbelle.</strong>
+    </p>
+  </div>
+
+  <!-- CORO FINAL -->
+  <div class="coro">
+    <span class="coro-texto">Y POR TIII</span>
+    <p class="coro-sub">por tiii… <em>por ti.</em> 💛❤️💙</p>
+  </div>
+
+  <!-- EMBLEMA -->
+  <div class="emblema">
+    <div class="banda b1"></div>
+    <div class="banda b2"></div>
+    <div class="banda b3"></div>
+  </div>
+
+  <!-- PIE -->
+  <div class="pie">
+    <p>Hecho con amor y sin ningún filtro &nbsp;•&nbsp; Mi amor, por ti, presente</p>
+    <p>Todos los derechos reservados ©</p>
+    <p>Edward Duque</p>
+  </div>
+
+</div>
+
+<script>
+  // Confeti flotante
+  const colores = ['#FFD600','#E8272A','#003DA5','#2DC653','#FF6B00','#FFF8EC'];
+  const cont = document.getElementById('confeti');
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('div');
+    p.classList.add('punto');
+    p.style.left       = Math.random() * 100 + 'vw';
+    p.style.top        = Math.random() * -100 + 'px';
+    p.style.background = colores[Math.floor(Math.random() * colores.length)];
+    p.style.width      = (Math.random() * 8 + 4) + 'px';
+    p.style.height     = p.style.width;
+    p.style.animationDuration  = (Math.random() * 10 + 8) + 's';
+    p.style.animationDelay     = (Math.random() * 10) + 's';
+    p.style.borderRadius       = Math.random() > 0.5 ? '50%' : '2px';
+    cont.appendChild(p);
+  }
+</script>
+</body>
+</html>
+
